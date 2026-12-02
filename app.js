@@ -180,7 +180,7 @@ function goals(){return title('攒钱 ✨','未来的小愿望，我们一点点
 function openGoal(id){const g=dat('goal').find(x=>x.id===id);if(!g)return;const {percent,rem,gap,monthly}=goalInfo(g);modal('小愿望详情','<div class="card goal"><div class="row"><div class="ico">'+E(g.emoji)+'</div><div style="flex:1"><b>'+E(g.name)+'</b><p>目标日 '+E(g.due)+'</p></div><span class="pill">'+(gap===0?'已完成':rem?rem+' 个月':'已到期')+'</span></div><div class="row" style="margin-top:15px"><strong>'+money(g.saved,g.currency)+'</strong><span class="muted">/ '+money(g.target,g.currency)+'</span></div><div class="progress green"><i style="width:'+Math.min(100,percent)+'%"></i></div><div class="row mini"><span class="muted">已完成 '+Math.round(percent)+'%</span><span class="muted">还差 '+money(gap,g.currency)+'</span></div><div class="plan-stats" style="margin-top:14px"><div><span class="tiny">'+(rem?'每月需存':'剩余需存')+'</span><b>'+money(monthly,g.currency)+'</b></div><div><span class="tiny">目标金额</span><b>'+money(g.target,g.currency)+'</b></div></div><p>开始日 '+E(g.start)+' · 目标日 '+E(g.due)+'</p><div class="row" style="margin-top:13px"><button type="button" class="primary" onclick="progressGoal(\''+g.id+'\')">＋ 更新进度</button><button type="button" class="ghost" onclick="editGoal(\''+g.id+'\')">编辑</button></div></div>')}
 function relationshipDays(date){if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;const start=Date.parse(date+'T00:00:00Z'),today=Date.parse(day()+'T00:00:00Z');if(!Number.isFinite(start)||start>today)return null;return Math.floor((today-start)/86400000)}
 function portrait(girl){return '<svg viewBox="0 0 100 100" class="portrait" aria-hidden="true" fill="none" stroke="#93747a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(girl?'<path d="M25 51Q11 19 36 12q21-12 38 5 16 13 0 45l-1 15-49 0z" fill="#a97d72"/><path d="M12 96q3-29 38-29t38 29" fill="#f5b9d0"/><path d="M43 67l-1 9 8 6 8-6-1-9" fill="#ffe5d0"/><ellipse cx="50" cy="44" rx="26" ry="28" fill="#ffe5d0"/><path d="M24 42q-3-27 23-28q25-2 30 28-16-5-26-18-3 12-27 18z" fill="#ae8378"/><path d="M71 17q-9-12-13-5-4 6 13 9 12 7 14 0 1-7-14-4z" fill="#f3b9d1"/><path d="M26 78l12 13M74 78L62 91" stroke="#d78eab"/>':'<path d="M12 96q3-29 38-29t38 29" fill="#c6dfdf"/><path d="M43 67l-1 9 8 6 8-6-1-9" fill="#ffe4cf"/><ellipse cx="50" cy="44" rx="27" ry="28" fill="#ffe4cf"/><path d="M24 42Q12 11 44 9q11-8 21 4 23 1 12 29l-7-14q-18 4-26-8-5 13-18 18z" fill="#7c665e"/><path d="M34 78l16 8 16-8" stroke="#90b8bb"/>')+'<path d="M32 42q4-4 8 0M60 42q4-4 8 0" stroke="#775d61"/><circle cx="37" cy="45" r="2" fill="#775d61"/><circle cx="63" cy="45" r="2" fill="#775d61"/><ellipse cx="30" cy="53" rx="5" ry="3" fill="#f3b6b7" stroke="none"/><ellipse cx="70" cy="53" rx="5" ry="3" fill="#f3b6b7" stroke="none"/><path d="M45 56q5 5 10 0" stroke="#b8777e"/></svg>'}
-function setting(){const s=settings(),days=relationshipDays(s.anniversary);return title('我们 ♡','每一个平凡的今天，都是我们的纪念日。')+'<div class="card couple-card"><div class="row"><span class="eyebrow">我们的故事</span><button class="ghost profile-edit" onclick="editProfile()">编辑资料</button></div><div class="couple-portraits"><div class="couple-person">'+portrait(true)+'<b>'+E(s.girl||'女孩')+'</b></div><div class="couple-heart">♡</div><div class="couple-person">'+portrait(false)+'<b>'+E(s.boy||'男孩')+'</b></div></div><div class="love-days"><span>我们在一起</span><strong>'+(days===null?'—':days.toLocaleString('en-US'))+'<small> 天了</small></strong><p>'+(days===null?'设置属于我们的纪念日 ♡':'从 '+E(s.anniversary)+' 开始的故事'+(s.anniversaryExample?' · 示例':''))+'</p></div><div class="couple-ledger">共享账本 · '+E(s.nickname)+'</div></div>'+memoList()+activityList()+section('账号设置')+'<div class="card">'+settingRow(iconSVG('globe')+' 多货币','editSettings()',base())+settingRow(iconSVG('book')+' 分类管理','manageCats()','收入 / 支出')+settingRow(iconSVG('wallet')+' 钱包管理','go(1)',wallets().length+' 个钱包')+settingRow(iconSVG('heart')+' 共享成员','showShare()',cloud?'共同记账':'预览')+'</div>'+section('数据与安全')+'<div class="card">'+settingRow(iconSVG('book')+' 导出到','exportCSV()','CSV 文件')+settingRow(iconSVG('gift')+' 备份到','exportJSON()','JSON 文件')+(cloud?settingRow(iconSVG('refund')+' 同步数据','syncNow()','刷新')+settingRow('🔐  退出登录','logout()','退出'):settingRow('🌱  体验模式','showDemoInfo()','本机储存'))+'</div><p style="text-align:center;margin:24px 0">小金库 · 版本 1.4 ♡</p>'}
+function setting(){const s=settings(),days=relationshipDays(s.anniversary);return title('我们 ♡','每一个平凡的今天，都是我们的纪念日。')+'<div class="card couple-card"><div class="row"><span class="eyebrow">我们的故事</span><button class="ghost profile-edit" onclick="editProfile()">编辑资料</button></div><div class="couple-portraits"><div class="couple-person">'+portrait(true)+'<b>'+E(s.girl||'女孩')+'</b></div><div class="couple-heart">♡</div><div class="couple-person">'+portrait(false)+'<b>'+E(s.boy||'男孩')+'</b></div></div><div class="love-days"><span>我们在一起</span><strong>'+(days===null?'—':days.toLocaleString('en-US'))+'<small> 天了</small></strong><p>'+(days===null?'设置属于我们的纪念日 ♡':'从 '+E(s.anniversary)+' 开始的故事'+(s.anniversaryExample?' · 示例':''))+'</p></div><div class="couple-ledger">共享账本 · '+E(s.nickname)+'</div></div>'+memoList()+activityList()+section('账号设置')+'<div class="card">'+settingRow(iconSVG('globe')+' 多货币','editSettings()',base())+settingRow(iconSVG('book')+' 分类管理','manageCats()','收入 / 支出')+settingRow(iconSVG('wallet')+' 钱包管理','go(1)',wallets().length+' 个钱包')+settingRow(iconSVG('heart')+' 共享成员','showShare()',cloud?'共同记账':'预览')+'</div>'+section('数据与安全')+'<div class="card">'+settingRow(iconSVG('book')+' 导出到','exportCSV()','CSV 文件')+settingRow(iconSVG('gift')+' 备份到','exportJSON()','JSON 文件')+(cloud?settingRow(iconSVG('refund')+' 导入备份','startImport()','JSON 文件'):'')+(cloud?settingRow(iconSVG('refund')+' 同步数据','syncNow()','刷新')+settingRow('🔐  退出登录','logout()','退出'):settingRow('🌱  体验模式','showDemoInfo()','本机储存'))+'</div><p style="text-align:center;margin:24px 0">小金库 · 版本 1.4.1 ♡</p>'}
 function editProfile(){const s=settings();modal('编辑我们的资料',input('女孩的名字','girl',s.girl||'女孩','text','required maxlength="24"')+input('男孩的名字','boy',s.boy||'男孩','text','required maxlength="24"')+input('在一起的日期','anniversary',s.anniversary||'','date','max="'+day()+'" required')+input('共享账本名称','nickname',s.nickname,'text','required maxlength="30"'),async f=>{if(relationshipDays(f.anniversary)===null)throw Error('请选择今天或过去的日期');if(!f.girl.trim()||!f.boy.trim()||!f.nickname.trim())throw Error('请填写名字和账本名称');await save('settings',{...s,girl:f.girl.trim(),boy:f.boy.trim(),anniversary:f.anniversary,nickname:f.nickname.trim(),anniversaryExample:false},s.id)})}
 function settingRow(name,fn,v){return '<button class="settings-row" onclick="'+fn+'"><b>'+name+'</b><span>'+E(v)+'　›</span></button>'}
 function modal(title,body,submit,del,after){$('#sheet').innerHTML='<div class="row"><h2>'+title+'</h2><button class="close" onclick="closeModal()" aria-label="关闭">×</button></div><form id="form">'+body+(submit?'<div class="form-actions">'+(del?'<button type="button" class="danger" id="delete">删除</button>':'')+'<button type="submit" class="primary">保存 ♡</button></div>':'')+'</form>';$('#modal').classList.add('open');if(submit)$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const btn=$('#form button[type=submit]');btn.disabled=true;try{await submit(Object.fromEntries(new FormData(e.target)));if(after)after();else closeModal();toast(syncError?'已保存 · 同步待重试':'已保存 ♡')}catch(e){toast(formatError(e))}finally{busy=false;btn.disabled=false}};if(del)$('#delete').onclick=async()=>{if(busy||!confirm('确定删除吗？'))return;busy=true;try{await del();if(after)after();else closeModal();toast(syncError?'已删除 · 同步待重试':'已删除')}catch(e){toast(formatError(e))}finally{busy=false}}}
@@ -221,7 +221,150 @@ function closeIconPicker(){$('#icon-picker')?.classList.remove('open');pickerTar
 function editCat(id,type=catTab){catScroll=$('#sheet').scrollTop||0;const c=cats().find(x=>x.id===id)||{type,name:'',subs:[],icon:'flower'};catTab=c.type;modal(id?'编辑'+c.type+'分类':'新增'+c.type+'分类','<div class="row"><button type="button" class="ghost" onclick="manageCats(catTab)">‹ 返回分类</button><span class="tag">'+E(c.type)+'</span></div><label>一级分类</label><div class="cat-edit-main">'+iconControl(catIcon(c),'mainIcon')+'<input name="name" value="'+E(c.name)+'" required maxlength="24" placeholder="一级分类名称" aria-label="一级分类名称"></div><div class="section"><h2>子分类</h2><button type="button" class="ghost" onclick="addSubRow()">＋ 添加</button></div><div id="sub-edit-list">'+(c.subs||[]).map(sub=>subEditorRow(sub,iconFor(c,sub),sub)).join('')+'</div><div class="hint">可更换任意图标及名称。已有账单的分类改名后，历史统计仍归入新名称；移除已用子分类时，旧记录保留原标签。</div>',async f=>{const name=f.name.trim();if(!name)throw Error('请输入分类名称');if(name==='全部支出'||cats().some(x=>x.type===c.type&&x.id!==id&&(x.name===name||(x.aliases||[]).includes(name))))throw Error('该分类名称已被使用，请换一个');const entries=[...document.querySelectorAll('.sub-edit-row')].map(el=>({name:el.querySelector('input[name=subName]').value.trim(),key:el.querySelector('input[name=subIcon]').value,original:el.dataset.original})).filter(x=>x.name);if(new Set(entries.map(x=>x.name)).size!==entries.length)throw Error('子分类名称不能重复');const subAliases=Object.assign(Object.create(null),c.subAliases||{}),subIcons=Object.assign(Object.create(null),c.subIcons||{});for(const e of entries){if(e.original&&e.original!==e.name){Object.keys(subAliases).forEach(k=>{if(subAliases[k]===e.original)subAliases[k]=e.name});subAliases[e.original]=e.name}delete subAliases[e.name];subIcons[e.name]=e.key}const aliases=[...new Set([...(c.aliases||[]),...(id&&c.name!==name?[c.name]:[])])].filter(x=>x!==name);await save('category',{...c,name,type:c.type,icon:f.mainIcon,subs:entries.map(x=>x.name),subIcons,subAliases,aliases},id)},id?async()=>{if(txs().some(t=>t.type===c.type&&canonicalCat(t.type,t.category)===c.name)||dat('budget').some(b=>c.type==='支出'&&canonicalCat('支出',b.category)===c.name))throw Error('已有相关流水或预算，不能删除一级分类；可以改名或更换图标');await remove(id)}:null,()=>{manageCats(catTab);$('#sheet').scrollTop=catScroll})}
 function download(filename,content,mime){const blob=new Blob([content],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function exportCSV(){const esc=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';const fields=['日期时间','类型','钱包','转入钱包','一级分类','子分类','金额','币种','转入金额','备注'];const lines=txs().sort((a,b)=>a.datetime.localeCompare(b.datetime)).map(t=>[t.datetime,t.type,name(t.wallet),t.to?name(t.to):'',canonicalCat(t.type,t.category),canonicalSub(resolveCat(t.type,t.category),t.sub),t.amount,t.currency,t.toAmount,t.note].map(esc).join(','));download('小金库-流水-'+day()+'.csv','\ufeff'+[fields.join(','),...lines].join('\r\n'),'text/csv;charset=utf-8')}
-function exportJSON(){download('小金库-备份-'+day()+'.json',JSON.stringify({version:1,exportedAt:new Date().toISOString(),items:rows},null,2),'application/json')}
+function exportJSON(){download('小金库-备份-'+day()+'.json',JSON.stringify({version:1,mode:cloud?'cloud':'demo',exportedAt:new Date().toISOString(),items:rows},null,2),'application/json')}
+// v1.4.1: explicit, non-destructive JSON backup merge.
+const importKinds={wallet:'钱包',settings:'情侣资料与货币',category:'分类及图标',tx:'流水',budget:'预算',goal:'攒钱计划',memo:'备忘录'};
+let importContext=null;
+const isUuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+const validNum=v=>typeof v==='number'&&Number.isFinite(v);
+const textVal=v=>typeof v==='string';
+const dateVal=v=>textVal(v)&&/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?$/.test(v)&&Number.isFinite(Date.parse(v));
+function validateBackup(obj){
+ if(!obj||obj.version!==1||!Array.isArray(obj.items)||obj.items.length>10000)throw Error('请选择小金库导出的 JSON 备份（最多 10000 条）');
+ const ids=new Set();
+ for(const r of obj.items){
+  if(!r||!isUuid(r.id)||ids.has(r.id)||!Object.hasOwn(importKinds,r.kind)||!r.data||typeof r.data!=='object'||Array.isArray(r.data))throw Error('备份含无效或重复的记录编号');
+  ids.add(r.id);const d=r.data, str=(...keys)=>keys.every(k=>textVal(d[k])&&d[k].length<=2000),num=(...keys)=>keys.every(k=>validNum(d[k])),currency=c=>Object.hasOwn(signs,c);
+  let ok=true;
+  switch(r.kind){
+   case 'wallet':ok=str('name')&&!!d.name.trim()&&currency(d.currency)&&num('opening','rate')&&d.rate>0;break;
+   case 'settings':ok=(!d.base||currency(d.base))&&(!d.anniversary||dateVal(d.anniversary))&&(!d.rates||typeof d.rates==='object'&&!Array.isArray(d.rates));break;
+   case 'category':ok=str('name')&&!!d.name.trim()&&['收入','支出'].includes(d.type)&&Array.isArray(d.subs)&&d.subs.every(textVal)&&(!d.aliases||Array.isArray(d.aliases)&&d.aliases.every(textVal));break;
+   case 'tx':ok=['收入','支出','转账','调整'].includes(d.type)&&isUuid(d.wallet)&&currency(d.currency)&&dateVal(d.datetime)&&num('amount')&&(d.type==='调整'||d.amount>0)&&(!d.sgdRate||validNum(d.sgdRate)&&d.sgdRate>0)&&(d.type!=='转账'||isUuid(d.to)&&d.to!==d.wallet&&num('toAmount')&&d.toAmount>0);break;
+   case 'budget':ok=str('month','category')&&/^\d{4}-\d{2}$/.test(d.month)&&num('limit')&&d.limit>0;break;
+   case 'goal':ok=str('name')&&currency(d.currency)&&num('target','saved')&&d.target>0&&d.saved>=0&&dateVal(d.start)&&dateVal(d.due);break;
+   case 'memo':ok=str('text')&&!!d.text.trim()&&typeof d.done==='boolean';break;
+  }
+  if(!ok)throw Error('备份中有无法识别的「'+importKinds[r.kind]+'」记录，请保留原文件，不要手动修改');
+ }
+ if(obj.items.filter(r=>r.kind==='settings').length>1)throw Error('备份含多个资料设置，需单独检查');
+ return obj.items.map(r=>({id:r.id,kind:r.kind,data:r.data}));
+}
+function backupFingerprint(items){return JSON.stringify([...items].sort((a,b)=>a.id.localeCompare(b.id)))}
+function backupLabel(r,source){
+ const d=r.data, wn=id=>source.find(x=>x.id===id&&x.kind==='wallet')?.data.name||'未知钱包';
+ switch(r.kind){
+ case 'wallet':return d.name+' · '+d.currency+' · 期初 '+money(d.opening,d.currency);
+ case 'settings':return (d.nickname||'共享账本')+' · '+(d.girl||'女孩')+' ♡ '+(d.boy||'男孩')+' · '+(d.anniversary||'未设纪念日')+(d.anniversaryExample?'（示例日期不导入）':'');
+ case 'category':return d.type+' / '+d.name+' · '+d.subs.join('、');
+ case 'tx':return d.datetime.replace('T',' ')+' · '+wn(d.wallet)+(d.type==='转账'?' → '+wn(d.to):'')+' · '+d.type+' '+money(d.amount,d.currency)+' · '+(d.sub||d.category||'')+(d.note?' · '+d.note:'');
+ case 'budget':return d.month+' · '+d.category+(d.sub?' / '+d.sub:'')+' · '+money(d.limit,d.currency||'SGD');
+ case 'goal':return d.name+' · '+money(d.saved,d.currency)+' / '+money(d.target,d.currency);
+ case 'memo':return (d.done?'已完成 · ':'待办 · ')+d.text;
+ }
+}
+function startImport(){
+ if(!cloud||!session||!homeId){toast('请先登录云端共享账本再导入');return}
+ modal('导入备份','<p>仅在当前云端账本合并你选中的数据，不会清空原账本。请先保留两台手机旧备份，并在导入之前另存一次当前云端备份。</p><button type="button" class="ghost" onclick="exportJSON()">备份当前云端账本</button><label for="backup-file">选择原来的 JSON 备份</label><input type="file" id="backup-file" accept=".json,application/json"><p class="hint">体验版示例与真实账单可能混在同一个文件里。请逐条勾选真实数据，任何项目都不会自动选中。</p><div id="import-message" class="error"></div>');
+ $('#backup-file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{if(f.size>10*1024*1024)throw Error('备份文件过大，请保留原文件');const obj=JSON.parse(await f.text());const src=validateBackup(obj);await pull(true);importContext={source:src,snapshot:structuredClone(rows),home:homeId,user:userId};showImportPreview()}catch(e){const m=$('#import-message');if(m)m.textContent=formatError(e);else toast(formatError(e))}
+ };
+}
+function suggestWallet(r,existing){return existing.find(x=>x.kind==='wallet'&&x.id===r.id&&x.data.currency===r.data.currency)?.id||existing.find(x=>x.kind==='wallet'&&x.data.name===r.data.name&&x.data.currency===r.data.currency)?.id||''}
+function showImportPreview(){
+ const {source,snapshot}=importContext;
+ const groups=Object.entries(importKinds).map(([kind,label])=>{
+  const items=source.filter(x=>x.kind===kind);if(!items.length)return '';
+  return '<details class="import-group" '+(kind==='wallet'||kind==='tx'?'open':'')+'><summary>'+label+'（'+items.length+'）</summary>'+items.map(r=>{
+   const old=snapshot.find(x=>x.id===r.id),locked=!!old&&['tx','goal','memo','budget'].includes(kind);
+   const mapping=kind==='wallet'?'<label class="import-map">对应到云端钱包<select data-map="'+r.id+'">'+opt('','请选择对应钱包',suggestWallet(r,snapshot))+snapshot.filter(x=>x.kind==='wallet'&&x.data.currency===r.data.currency).map(x=>opt(x.id,x.data.name,suggestWallet(r,snapshot))).join('')+(!old?opt('new','新增钱包（须勾选本钱包）',''):'')+'</select></label><label class="import-check" style="margin-left:29px"><input type="checkbox" data-opening="'+r.id+'"><span>同时恢复期初余额（'+money(r.data.opening,r.data.currency)+'）</span></label>':'';
+   return '<div class="import-item"><label class="import-check"><input type="checkbox" data-import="'+r.id+'" '+(locked?'disabled':'')+'><span>'+E(backupLabel(r,source))+(locked?'<small>已存在相同记录编号，将跳过</small>':kind==='wallet'?'<small>勾选才恢复钱包名称、图标和汇率；期初余额另选</small>':kind==='settings'||kind==='category'?'<small>勾选将合并或更新对应云端设置</small>':'')+'</span></label>'+mapping+'</div>';
+  }).join('')+'</details>';
+ }).join('');
+ modal('预览备份 · 逐项勾选','<div class="notice">先匹配旧钱包与云端钱包。同名只是建议，请确认。不要随意勾选钱包期初余额（体验版包含示例余额）。已存在相同编号的流水不覆盖；姓名、纪念日和分类设置只在勾选后更新。</div>'+groups+'<p class="hint">建议两人暂时停止记账；一次导入一个人的文件，再导入另一人的。每批确认前会重新检查云端状态。</p><button class="primary" type="button" id="import-review">检查选中项目</button><div id="import-message" class="error"></div>');
+ $('#import-review').onclick=reviewImport;
+}
+function makeImportPlan(source,existing,selected,mapping,opening=new Set()){
+ const current=new Map(existing.map(r=>[r.id,r])), pending=new Map(), mapped=new Map(), skipped=[];
+ const lookup=id=>pending.get(id)||current.get(id);
+ const put=(kind,id,data)=>{if(lookup(id)&&lookup(id).kind!==kind)throw Error('存在跨类型编号冲突，请联系管理员');pending.set(id,{id,kind,data})};
+ const walletUsed=new Set();
+ for(const r of source.filter(r=>r.kind==='wallet')){
+  const target=mapping[r.id];if(!target)continue;
+  if(target==='new'){
+   if(!selected.has(r.id))continue;
+   if(current.has(r.id))throw Error('钱包已存在，请对应到原钱包');
+   mapped.set(r.id,r.id);put('wallet',r.id,{...r.data,opening:opening.has(r.id)?r.data.opening:0});continue;
+  }
+  const w=lookup(target);if(!w||w.kind!=='wallet'||w.data.currency!==r.data.currency)throw Error('钱包币种不一致');
+  if(walletUsed.has(target))throw Error('同一份备份的两个旧钱包不能对应到同一个云端钱包');
+  walletUsed.add(target);mapped.set(r.id,target);
+  if(selected.has(r.id))put('wallet',target,{...w.data,...r.data,opening:opening.has(r.id)?r.data.opening:w.data.opening});
+ }
+ const keyCat=d=>d.type+'\u0000'+d.name;
+ for(const r of source.filter(r=>r.kind==='category'&&selected.has(r.id))){
+  const d=r.data,old=lookup(r.id)||[...current.values(),...pending.values()].find(x=>x.kind==='category'&&keyCat(x.data)===keyCat(d));
+  if(old&&old.kind!=='category')throw Error('分类编号冲突');
+  put('category',old?.id||r.id,{...old?.data,...d});
+ }
+ const refs=id=>{const target=mapped.get(id)||(current.get(id)?.kind==='wallet'?id:null);if(!target)throw Error('请先为所有选中流水涉及的钱包指定对应关系');return target};
+ const txSignature=d=>JSON.stringify([d.type,d.wallet,d.to||'',d.datetime,d.currency,n(d.amount),n(d.toAmount),d.category||'',d.sub||'',d.note||'']);
+ const signatures=new Set(existing.filter(r=>r.kind==='tx').map(r=>txSignature(r.data)));
+ for(const r of source.filter(r=>selected.has(r.id)&&r.kind!=='wallet'&&r.kind!=='category')){
+  const d={...r.data},old=lookup(r.id);
+  if(r.kind==='settings'){
+   const s=existing.find(r=>r.kind==='settings');if(d.anniversaryExample){delete d.anniversary;delete d.anniversaryExample}put('settings',s?.id||r.id,{...s?.data,...d});continue;
+  }
+  if(old){skipped.push('已存在编号：'+backupLabel(r,source));continue}
+  if(r.kind==='tx'){
+   d.wallet=refs(d.wallet);if(d.type==='转账')d.to=refs(d.to);
+   if(d.type==='转账'&&d.to===d.wallet)throw Error('转账的两个钱包不能对应到同一个钱包');
+   if(lookup(d.wallet)?.data.currency!==d.currency)throw Error('流水与对应钱包币种不同');
+   const sig=txSignature(d);if(signatures.has(sig)){skipped.push('疑似重复流水：'+backupLabel(r,source));continue}signatures.add(sig);
+  }
+  if(r.kind==='budget'){
+   const b=[...current.values(),...pending.values()].find(x=>x.kind==='budget'&&x.data.month===d.month&&x.data.category===d.category&&(x.data.sub||'')===(d.sub||''));
+   if(b){skipped.push('本月已有同项预算：'+backupLabel(r,source));continue}
+  }
+  put(r.kind,r.id,d);
+ }
+ for(const id of selected){const r=source.find(x=>x.id===id);if(r?.kind==='wallet'&&!mapped.has(id))throw Error('请为选中的钱包选择对应钱包或新增钱包')}
+ return {items:[...pending.values()].filter(r=>JSON.stringify(current.get(r.id)?.data)!==JSON.stringify(r.data)),skipped};
+}
+function reviewImport(){
+ try{
+  const context=importContext;
+  const selected=new Set([...document.querySelectorAll('[data-import]:checked')].map(el=>el.dataset.import));
+  const mapping=Object.fromEntries([...document.querySelectorAll('[data-map]')].map(el=>[el.dataset.map,el.value]));
+  if(!selected.size)throw Error('请至少勾选一项');
+  const opening=new Set([...document.querySelectorAll('[data-opening]:checked')].map(el=>el.dataset.opening));
+  const plan=makeImportPlan(context.source,context.snapshot,selected,mapping,opening);
+  if(!plan.items.length)throw Error('没有需要导入的新内容。'+(plan.skipped.length?' 已跳过 '+plan.skipped.length+' 条重复项目。':''));
+  const currentIds=new Set(context.snapshot.map(r=>r.id));
+  const summary=Object.entries(importKinds).map(([k,label])=>{const items=plan.items.filter(r=>r.kind===k);return items.length?'<li>'+label+'：新增 '+items.filter(r=>!currentIds.has(r.id)).length+'，更新 '+items.filter(r=>currentIds.has(r.id)).length+'</li>':''}).join('');
+  modal('确认导入云端','<div class="notice">本次只写入所列记录，不删除任何云端数据。钱包期初余额、资料和分类如果被选中，可能修改现有余额或显示内容。</div><ul>'+summary+'</ul>'+(plan.skipped.length?'<details><summary>跳过 '+plan.skipped.length+' 项</summary><ul>'+plan.skipped.map(s=>'<li>'+E(s)+'</li>').join('')+'</ul></details>':'')+'<p class="hint">确认已保留旧备份，并核对上面的内容。</p><button type="button" class="ghost" id="import-back">重新选择（清空勾选）</button> <button type="button" class="primary" id="import-commit">确认合并到共享账本</button><div id="import-message" class="error"></div>');
+  $('#import-back').onclick=showImportPreview;
+  $('#import-commit').onclick=()=>commitImport(context,plan);
+ }catch(e){$('#import-message').textContent=formatError(e)}
+}
+async function commitImport(context,plan){
+ if(busy)return;busy=true;const btn=$('#import-commit');btn.disabled=true;
+ try{
+  await serial(async()=>{
+   if(homeId!==context.home||userId!==context.user)throw Error('登录账号已改变，请重新导入');
+   await pullDirect(true);
+   if(backupFingerprint(rows)!==backupFingerprint(context.snapshot))throw Error('云端账本刚刚有变化。请关闭窗口，重新选择备份，避免覆盖其他人的新数据。');
+   const result=await api('/rest/v1/xjk_items?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:plan.items.map(r=>({...r,household_id:homeId}))});
+   if(!Array.isArray(result)||result.length!==plan.items.length)throw Error('服务器没有确认完整结果，请同步检查后再导入');
+   revision=null;
+   try{await pullDirect(true)}catch{toast('云端已确认导入，请手动同步');}
+  });
+  importContext=null;modal('导入完成 ♡','<p>已写入云端 '+plan.items.length+' 项，跳过 '+plan.skipped.length+' 项。请核对钱包余额、流水和资料，并让另一半刷新。保留原备份。</p>');
+ }catch(e){const msg=$('#import-message');if(msg)msg.textContent=formatError(e)}
+ finally{busy=false;btn.disabled=false}
+}
+
 function showDemoInfo(){modal('体验模式','<p>当前使用示例数据，操作只保存在这台浏览器，不会同步到伴侣手机。完成 Supabase 配置后才开启独立登录及共享账本。</p>')}
 function showShare(){modal('情侣共同记账','<div class="card hero"><h2>🐰 ♡ 🐻</h2><p>你们各自使用自己的账户，共同管理钱包、流水、预算及计划。</p></div>'+(cloud?'<p>当前登录：'+E(userEmail)+'</p><p>账本识别码：'+E(homeId.slice(0,8))+'</p><p>两台设备的识别码应相同。</p><p>此版本由账本管理员在 Supabase 中将两位用户加入同一个小家；未加入的用户不能读取任何账本。</p>':'<p>目前是单机体验。云端版本完成账号及成员配置后，两台设备可互相查看和编辑。</p>'))}
 async function syncNow(){try{await pull(true);toast('已同步 ♡')}catch(e){toast('同步失败：'+formatError(e))}}
