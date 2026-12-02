@@ -1,4 +1,7 @@
-const CACHE='xiaojinku-v1.4.1';const SHELL=['./','./index.html','./config.js','./app.js?v=1.4.1','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='xiaojinku-v1.4.2';const SHELL=['./','./index.html','./config.js','./app.js?v=1.4.2','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('xiaojinku-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request,{cache:"no-store"}).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r|| (e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
+
+self.addEventListener('push',event=>{let data={};try{data=event.data?.json()||{}}catch{}event.waitUntil(self.registration.showNotification('小金库 ♡',{body:typeof data.body==='string'?data.body:'另一半更新了你们的共享账本。',icon:'./icon-192.png',badge:'./icon-192.png',tag:'xjk-'+(data.id||Date.now()),data:{url:self.registration.scope}}))});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async list=>{const client=list.find(c=>c.url.startsWith(self.registration.scope));if(client){await client.focus();return}await self.clients.openWindow(self.registration.scope)}))});
