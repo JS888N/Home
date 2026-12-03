@@ -1,7 +1,16 @@
-const CACHE='xiaojinku-v1.4.5';const SHELL=['./','./index.html','./config.js','./app.js?v=1.4.5','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='xiaojinku-v1.4.6';const SHELL=['./','./index.html','./config.js','./app.js?v=1.4.6','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('xiaojinku-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request,{cache:"no-store"}).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r|| (e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;
+ const shell=SHELL.some(p=>p!=='./config.js'&&new URL(p,self.registration.scope).href===u.href);
+ if(e.request.mode==='navigate'||shell){
+  const fresh=fetch(e.request,{cache:'no-store'}).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone())}return r});
+  e.waitUntil(fresh.then(()=>{},()=>{}));
+  e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(e.request)||(e.request.mode==='navigate'?await c.match('./index.html'):null);if(hit)return hit;try{return await fresh}catch{return Response.error()}})());return;
+ }
+ e.respondWith(fetch(e.request,{cache:'no-store'}).then(async r=>{if(r.ok&&u.href===new URL('./config.js',self.registration.scope).href){const c=await caches.open(CACHE);await c.put(e.request,r.clone())}return r}).catch(()=>caches.match(e.request).then(r=>r||Response.error())));
+});
 
 const notificationIcons=new Set(["flower","bowl","toast","rice","dinner","coffee","cake","train","car","fuel","bag","shirt","basket","phone","house","bulb","tool","ticket","movie","game","heart","plane","hotel","medicine","cross","gift","money","star","envelope","refund","coin","transfer","book","pet","plant","music","sport","beauty","wallet","globe","milk","tea","burger","pizza","sushi","fruit","ice","bread","bus","bike","parking","shoes","handbag","watch","camera","glasses","bed","laundry","broom","wifi","umbrella","gym","book2","pencil","lipstick","perfume","scissors","cat","dog","suitcase","passport","bandage","tree","cake2","ring","umbrella2","cash","bank","piggy","briefcase"]);
 // Built-in pastel PNGs, no external asset fetch needed.
