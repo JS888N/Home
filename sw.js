@@ -1,4 +1,4 @@
-const CACHE='xiaojinku-v1.4.6';const SHELL=['./','./index.html','./config.js','./app.js?v=1.4.6','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='xiaojinku-v1.4.7';const SHELL=['./','./index.html','./config.js','./app.js?v=1.4.7','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('xiaojinku-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
