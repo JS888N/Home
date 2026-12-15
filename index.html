@@ -24,6 +24,14 @@
 .calculator-sheet .calc-pad button {min-width:0;padding:0;user-select:none;-webkit-user-select:none;}
 .calculator-sheet .form-actions>* {min-width:0;}
 @media (hover:none) and (pointer:coarse) { input,select,textarea,.sheet input,.sheet select,.sheet textarea,.calc-field input,.filterbar input,.ledger-filters input {font-size:16px;} }
-</style></head>
-<body><div id="shell"><div id="app" class="loading">正在打开小金库…</div></div><div id="modal" class="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div><div id="toast" class="toast" role="status"></div>
-<script src="./config.js"></script><script src="./app.js?v=1.4.10"></script></body></html>
+
+/* Pull-to-refresh: independent overlay, never shifts the ledger layout. */
+#pull-refresh{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translate(-50%,-12px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #ecd7e0;border-radius:24px;background:#fff9fb;color:#a74465;box-shadow:0 4px 16px #6c344119;font-size:13px;white-space:nowrap;transition:opacity .15s,transform .15s}
+#pull-refresh.visible{opacity:1;transform:translate(-50%,0)}
+#pull-refresh svg{width:19px;height:19px;flex:none}
+#pull-refresh.loading svg{animation:xjk-refresh-spin .9s linear infinite}
+@keyframes xjk-refresh-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#pull-refresh{transition:none}#pull-refresh.loading svg{animation:none}}
+.inline-cat{position:relative;width:100%}.inline-cat-art{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}.inline-cat-art svg{width:30px;height:30px}.inline-cat.has-art select{padding-left:50px!important}.drill-row{display:block;width:100%;text-align:left;padding:10px 0}.jar-art{width:88px;height:88px;fill:none;stroke:#98777b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.jar-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.jar-actions button{padding:10px 4px;white-space:nowrap}.jar-actions .ghost{background:#fff7f9}.jar-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.jar-actions .drawn-icon{width:30px;height:30px;flex-shrink:0}</style></head>
+<body><div id="shell"><div id="app" class="loading">正在打开小金库…</div></div><div id="pull-refresh" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg><span>下拉刷新</span></div><div id="modal" class="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div><div id="toast" class="toast" role="status"></div>
+<script src="./config.js"></script><script src="./app.js?v=1.5.0"></script></body></html>
